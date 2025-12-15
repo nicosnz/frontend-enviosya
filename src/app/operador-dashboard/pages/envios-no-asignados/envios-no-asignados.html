@@ -1,0 +1,192 @@
+<div class="p-8">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-white">Envíos No Asignados</h1>
+      <p class="text-slate-400 mt-1">Gestiona los envíos pendientes de asignación</p>
+    </div>
+    
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-5">
+      <div class="flex items-center gap-4">
+        <div class="p-3 rounded-xl bg-amber-400/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm">Total Pendientes</p>
+          <p class="text-2xl font-bold text-white">{{this.enviosResource.value()?.length ?? 0}}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-5">
+      <div class="flex items-center gap-4">
+        <div class="p-3 rounded-xl bg-emerald-400/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm">Repartidores Disponibles</p>
+          <p class="text-2xl font-bold text-white">{{repartidoresResource.value()?.length ?? 0}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table or Empty State -->
+  @if ((enviosResource.value()?.length ?? 0) === 0) {
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-12 flex flex-col items-center justify-center text-center">
+      <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-6 shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7h18M5 7v12a2 2 0 002 2h10a2 2 0 002-2V7M9 7V5a3 3 0 016 0v2" />
+        </svg>
+      </div>
+      <h3 class="text-white text-xl font-bold mb-2">No hay envíos no asignados</h3>
+      <p class="text-slate-400 mb-6 max-w-md">En este momento no existen envíos pendientes para asignar. Puedes revisar más tarde o verificar las fuentes de datos.</p>
+      
+    </div>
+  } @else {
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 overflow-hidden">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-slate-700/50">
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">ID Envío</th>
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Cliente</th>
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Destino</th>
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Tipo</th>
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Fecha</th>
+            <th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+           @for (item of enviosResource.value(); track item.id) {
+
+             <tr class="border-b border-slate-700/30 hover:bg-slate-700/20 transition-colors">
+               <td class="px-6 py-4">
+                 <span class="text-amber-400 font-mono font-medium">{{item.id}}</span>
+               </td>
+               <td class="px-6 py-4">
+                 <div>
+                   <p class="text-white font-medium">{{item.clienteOrigen.nombre}}</p>
+                   <p class="text-slate-400 text-sm">{{item.clienteOrigen.telefono}}</p>
+                 </div>
+               </td>
+               <td class="px-6 py-4 text-slate-300">{{item.ciudadDestino}}</td>
+               <td class="px-6 py-4">
+                 <span class="bg-amber-400/10 text-amber-400 px-3 py-1 rounded-lg text-sm font-medium">{{item.tipoPaquete.tipo | titlecase }}</span>
+               </td>
+               <td class="px-6 py-4 text-slate-400">{{item.fechaEnvio}}</td>
+               <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <button (click)="mostrarModal = true; idEnvio.set(item.id)" class="bg-amber-400 hover:bg-amber-500 text-slate-900 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    Asignar
+                  </button>
+                   <a routerLink="../envio/ENV-001" class="p-2 rounded-lg hover:bg-slate-600/50 text-slate-400 hover:text-white transition-colors">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                     </svg>
+                   </a>
+                 </div>
+               </td>
+             </tr>
+           }
+        
+        
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- Modal Seleccionar Repartidor -->
+@if (mostrarModal) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center">
+    <!-- Overlay -->
+    <div (click)="mostrarModal = false" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative bg-slate-800/95 backdrop-blur-sm rounded-3xl border border-slate-700/50 w-full max-w-2xl mx-4 shadow-2xl max-h-[80vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between p-6 border-b border-slate-700/50">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-amber-400/10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-white">Seleccionar Repartidor</h2>
+            <p class="text-slate-400 text-sm">Elige un repartidor para asignar el envío</p>
+          </div>
+        </div>
+        <button (click)="mostrarModal = false" class="p-2 rounded-xl hover:bg-slate-700/50 text-slate-400 hover:text-white transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      
+
+      <!-- Lista de Repartidores -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-3">
+        @for (item of repartidoresResource.value(); track item.id) {
+
+          <div class="group rounded-xl p-4 cursor-pointer transition-all"
+            (click)="repartidorSeleccionado.set(item)"
+            [class]="repartidorSeleccionado() === item ? 'bg-amber-400/10 border-2 border-amber-400' : 'bg-slate-900/50 border border-slate-600/50 hover:bg-slate-700/50 hover:border-amber-400/30'"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-900 font-bold text-lg">
+                  {{item.nombre[0] + item.nombre[item.nombre.length - 1] | uppercase}}
+                </div>
+                <div>
+                  <p class="text-white font-medium group-hover:text-amber-400 transition-colors">{{item.nombre}}</p>
+                  <p class="text-slate-400 text-sm">{{item.correo}}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <p class="text-emerald-400 text-sm font-medium">Disponible</p>
+                  
+                </div>
+                <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors"
+                     [class]="repartidorSeleccionado() === item ? 'border-amber-400 bg-amber-400' : 'border-slate-600 group-hover:border-amber-400'">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                       [class]="repartidorSeleccionado() === item ? 'text-slate-900' : 'text-transparent group-hover:text-amber-400'">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+       
+        
+
+        
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-end gap-3 p-6 border-t border-slate-700/50">
+        <button (click)="mostrarModal = false" class="px-6 py-3 rounded-xl border border-slate-600/50 text-slate-300 hover:bg-slate-700/50 font-medium transition-colors">
+          Cancelar
+        </button>
+        <button (click) = "asignarRepartidor(); mostrarModal = false"class="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all hover:scale-105 active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Asignar Repartidor
+        </button>
+      </div>
+    </div>
+  </div>
+}

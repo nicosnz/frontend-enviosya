@@ -1,0 +1,207 @@
+<div class="p-8">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-white">Mis Envíos Asignados</h1>
+      <p class="text-slate-400 mt-1">Envíos pendientes de entrega</p>
+    </div>
+    
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-5">
+      <div class="flex items-center gap-4">
+        <div class="p-3 rounded-xl bg-amber-400/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm">Pendientes</p>
+          <p class="text-2xl font-bold text-white">{{cantidadPendientes()}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-5">
+      <div class="flex items-center gap-4">
+        <div class="p-3 rounded-xl bg-blue-400/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-5.625a2.25 2.25 0 00-.659-1.591l-2.498-2.498a2.25 2.25 0 00-1.591-.659H13.5V5.625c0-.621-.504-1.125-1.125-1.125H5.625c-.621 0-1.125.504-1.125 1.125v12.75c0 .621.504 1.125 1.125 1.125h2.25" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm">En Camino</p>
+          <p class="text-2xl font-bold text-white">{{cantidadenCamino()}}</p>
+        </div>
+      </div>
+    </div>
+   
+    
+  </div>
+
+  <!-- Envíos Cards -->
+  <div class="space-y-4">
+    @if (noEnvios()) {
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-12 flex flex-col items-center justify-center text-center">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-6 shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7h18M5 7v12a2 2 0 002 2h10a2 2 0 002-2V7M9 7V5a3 3 0 016 0v2" />
+          </svg>
+        </div>
+        <h3 class="text-white text-xl font-bold mb-2">No tienes envíos asignados actualmente</h3>
+        <p class="text-slate-400 mb-6 max-w-md">Aún no hay envíos asignados a tu cuenta. Cuando recibas asignaciones, aparecerán aquí para que puedas gestionarlos.</p>
+        
+      </div>
+    } 
+    @else {
+      <!-- Mostrar tarjetas normalmente -->
+      @for (item of enviosResource.value(); track item.id) {
+        @if(item.estadoEnvio.nombreEstado === "Envio en tránsito"){
+          <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6 hover:border-amber-400/30 transition-all">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-4">
+                <div class="p-3 rounded-xl bg-blue-400/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-3 mb-2">
+                    <span class="text-amber-400 font-mono font-bold">{{item.id}}</span>
+                    <span class="bg-blue-400/10 text-blue-400 px-3 py-1 rounded-lg text-xs font-medium flex items-center gap-1">
+                      <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                      En Camino
+                    </span>
+                  </div>
+                  <p class="text-white font-medium">{{item.clienteOrigen.nombre}}</p>
+                  <p class="text-slate-400 text-sm">{{item.clienteOrigen.telefono}}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-slate-400 text-sm">Tipo</p>
+                <span class="bg-amber-400/10 text-amber-400 px-3 py-1 rounded-lg text-sm font-medium">{{item.tipoPaquete.tipo}}</span>
+              </div>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-slate-700/50">
+              <div class="flex items-center gap-2 text-slate-300 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-sm">{{item.ciudadDestino}}</span>
+              </div>
+              <p class="text-slate-500 text-sm">{{item.tipoPaquete.descripcion}}</p>
+            </div>
+      
+            <div class="mt-4 flex items-center justify-between">
+              
+              <div class="flex items-center gap-2">
+                
+                <button class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg transition-all text-sm font-medium" (click)="marcarEnvioCompletado(item.id)">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  Marcar Entregado
+                </button>
+              </div>
+            </div>
+          </div>
+
+        }
+        @else if (item.estadoEnvio.nombreEstado === "Envio Asignado a un Repartidor") {
+
+          <!-- Envío Card 2 - Pendiente -->
+          <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6 hover:border-amber-400/30 transition-all">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-4">
+                <div class="p-3 rounded-xl bg-amber-400/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-3 mb-2">
+                    <span class="text-amber-400 font-mono font-bold">{{item.id}}</span>
+                    <span class="bg-amber-400/10 text-amber-400 px-3 py-1 rounded-lg text-xs font-medium">
+                      Pendiente
+                    </span>
+                  </div>
+                  <p class="text-white font-medium">{{item.clienteOrigen.nombre}}</p>
+                  <p class="text-slate-400 text-sm">{{item.clienteOrigen.telefono}}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-slate-400 text-sm">Tipo</p>
+                <span class="bg-slate-600/50 text-slate-300 px-3 py-1 rounded-lg text-sm font-medium">{{item.tipoPaquete.tipo}}</span>
+              </div>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-slate-700/50">
+              <div class="flex items-center gap-2 text-slate-300 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-sm">{{item.ciudadDestino}}</span>
+              </div>
+              <p class="text-slate-500 text-sm">{{item.tipoPaquete.descripcion}}</p>
+            </div>
+      
+            <div class="mt-4 flex items-center justify-between">
+              
+              <div class="flex items-center gap-2">
+                
+                <button class="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-all text-sm font-medium" (click)="marcarEnvioEnTransito(item.id)">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-5.625a2.25 2.25 0 00-.659-1.591l-2.498-2.498a2.25 2.25 0 00-1.591-.659H13.5V5.625c0-.621-.504-1.125-1.125-1.125H5.625c-.621 0-1.125.504-1.125 1.125v12.75c0 .621.504 1.125 1.125 1.125h2.25" />
+                  </svg>
+                  Iniciar Entrega
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+
+      }
+
+    }
+
+    <!-- Success Modal - En Tránsito -->
+    @if (estaEnTransito()) {
+      <div class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative bg-slate-800/95 backdrop-blur-sm rounded-3xl border border-emerald-500/30 w-full max-w-md mx-4 shadow-2xl p-8 animate-bounce">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center mb-4 shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">¡Envío en Tránsito!</h3>
+            <p class="text-slate-400">El envío se marcó como en tránsito exitosamente.</p>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Success Modal - Entregado -->
+    @if (estaEntregado()) {
+      <div class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative bg-slate-800/95 backdrop-blur-sm rounded-3xl border border-emerald-500/30 w-full max-w-md mx-4 shadow-2xl p-8 animate-bounce">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center mb-4 shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">¡Envío Entregado!</h3>
+            <p class="text-slate-400">El envío se marcó como entregado exitosamente.</p>
+          </div>
+        </div>
+      </div>
+    }
+</div>

@@ -1,0 +1,116 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex">
+  <!-- Sidebar -->
+  <aside class="w-72 bg-slate-800/50 backdrop-blur-sm border-r border-slate-700/50 flex flex-col">
+    <!-- Logo -->
+    <div class="p-6 border-b border-slate-700/50">
+      <h1 class="text-2xl font-black tracking-tight text-white">
+        ENVIOS <span class="text-amber-400">YA</span>
+      </h1>
+      <p class="text-slate-400 text-sm mt-1">Panel de Operador</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-4">
+      <ul class="space-y-2">
+        <!-- Envíos No Asignados -->
+        <li>
+          <a routerLink="envios-no-asignados" 
+             routerLinkActive="bg-amber-400/10 text-amber-400 border-amber-400/50"
+             [routerLinkActiveOptions]="{exact: true}"
+             class="flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all group">
+            <div class="p-2 rounded-lg bg-slate-700/50 group-hover:bg-slate-600/50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+              </svg>
+            </div>
+            <span class="font-medium">Envíos No Asignados</span>
+          </a>
+        </li>
+
+        <!-- Envíos en Tránsito -->
+        <li>
+          <a routerLink="envios-asignados" 
+             routerLinkActive="bg-amber-400/10 text-amber-400 border-amber-400/50"
+             class="flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all group">
+            <div class="p-2 rounded-lg bg-slate-700/50 group-hover:bg-slate-600/50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-5.625a2.25 2.25 0 00-.659-1.591l-2.498-2.498a2.25 2.25 0 00-1.591-.659H13.5V5.625c0-.621-.504-1.125-1.125-1.125H5.625c-.621 0-1.125.504-1.125 1.125v12.75c0 .621.504 1.125 1.125 1.125h2.25" />
+              </svg>
+            </div>
+            <span class="font-medium">Envíos en Tránsito</span>
+          </a>
+        </li>
+
+        <!-- Envíos Completados -->
+        <li>
+          <a routerLink="envios-entregados" 
+             routerLinkActive="bg-amber-400/10 text-amber-400 border-amber-400/50"
+             class="flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all group">
+            <div class="p-2 rounded-lg bg-slate-700/50 group-hover:bg-slate-600/50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span class="font-medium">Envíos Completados</span>
+          </a>
+        </li>
+
+        <!-- Divider -->
+        <li class="pt-4 pb-2">
+          <div class="border-t border-slate-700/50"></div>
+        </li>
+
+        <!-- Repartidores -->
+        <li>
+          <a routerLink="repartidores" 
+             routerLinkActive="bg-amber-400/10 text-amber-400 border-amber-400/50"
+             class="flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all group">
+            <div class="p-2 rounded-lg bg-slate-700/50 group-hover:bg-slate-600/50 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <span class="font-medium">Repartidores</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- User Section -->
+    <div class="p-4 border-t border-slate-700/50">
+      @if(isLogout()){
+
+        <div class="mb-3 -mt-2 flex justify-center">
+          <div class="bg-emerald-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center gap-3 border border-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span class="font-medium">Logout Exitoso</span>
+          </div>
+        </div>
+      }
+
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-700/30">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-white font-medium text-sm">Nicolas Oly</p>
+          <p class="text-slate-400 text-xs">nicolas@gmail.com</p>
+        </div>
+        <button class="p-2 rounded-lg hover:bg-slate-600/50 text-slate-400 hover:text-white transition-colors" (click)="logout()">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-auto">
+    <router-outlet></router-outlet>
+  </main>
+</div>

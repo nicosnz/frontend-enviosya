@@ -1,0 +1,335 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6">
+  <style>
+    /* Estilos para que las opciones del select sean fondo oscuro y texto blanco */
+    .registro-select option {
+      background-color: #0f1724; /* slate-900 */
+      color: #ffffff;
+    }
+    .registro-select option[disabled] {
+      color: #9ca3af; /* slate-400 for placeholder */
+    }
+    /* En algunos navegadores móviles/por defecto las reglas se aplican al select en su conjunto */
+    .registro-select { background-color: rgba(15,23,36,0.6); }
+  </style>
+  <!-- Header -->
+  <header class="flex items-center justify-between mb-8">
+    <a routerLink="/cliente" class="flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span>Volver</span>
+    </a>
+    <h1 class="text-2xl font-black tracking-tight text-white">
+      ENVIOS <span class="text-amber-400">YA</span>
+    </h1>
+    <div class="w-20"></div>
+  </header>
+
+  @if (hasCreated()) {
+    <div class="fixed top-6 right-6 z-50">
+      <div class="bg-emerald-500 text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-3 border border-emerald-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg>
+        <span class="font-medium">Pedido creado exitosamente</span>
+      </div>
+    </div>
+  }
+
+  <!-- Progress Steps -->
+  <div class="flex items-center justify-center mb-10">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div [class]="paso === 1 ? 'bg-amber-400 text-slate-900' : 'bg-amber-400/20 text-amber-400'" 
+             class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all">1</div>
+        <span [class]="paso === 1 ? 'text-amber-400' : 'text-slate-500'" class="text-sm font-medium">Datos del envío</span>
+      </div>
+      <div class="w-16 h-0.5 bg-slate-700"></div>
+      <div class="flex items-center gap-2">
+        <div [class]="paso === 2 ? 'bg-amber-400 text-slate-900' : 'bg-slate-700 text-slate-400'" 
+             class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all">2</div>
+        <span [class]="paso === 2 ? 'text-amber-400' : 'text-slate-500'" class="text-sm font-medium">Confirmar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 1: Formulario de datos -->
+  @if (paso === 1) {
+    <form [formGroup]="form" (ngSubmit)="onSave()" class="max-w-5xl mx-auto bg-slate-800/50 backdrop-blur-sm rounded-3xl border border-slate-700/50 p-8 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        <!-- Datos del Envío -->
+        <div>
+          <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            DATOS DEL ENVÍO
+          </h2>
+          
+          <div class="space-y-5">
+            <!-- Ciudad de origen -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Departamento de origen</label>
+              <div class="relative">
+                <select formControlName="ciudadOrigen" class="registro-select w-full bg-gradient-to-r from-slate-900/60 to-slate-800/60 border border-slate-600/40 rounded-xl px-4 py-3 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all appearance-none">
+                  <option value="" disabled selected>Selecciona un departamento</option>
+                  <option>La Paz</option>
+                  <option>Cochabamba</option>
+                  <option>Santa Cruz de la Sierra</option>
+                  <option>Oruro</option>
+                  <option>Potosi</option>
+                  <option>Chuquisaca</option>
+                  <option>Tarija</option>
+                  <option>Beni</option>
+                  <option>Pando</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+              @if (hasError('ciudadOrigen')) {
+                <span class="text-red-500 text-sm">{{ getFieldError('ciudadOrigen') }}</span>
+              }
+            </div>
+
+            <!-- Ciudad de destino -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Departamento de destino</label>
+              <div class="relative">
+                <select formControlName="ciudadDestinatario" class="registro-select w-full bg-gradient-to-r from-slate-900/60 to-slate-800/60 border border-slate-600/40 rounded-xl px-4 py-3 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all appearance-none">
+                  <option value="" disabled selected>Selecciona un departamento</option>
+                  <option>La Paz</option>
+                  <option>Cochabamba</option>
+                  <option>Santa Cruz de la Sierra</option>
+                  <option>Oruro</option>
+                  <option>Potosi</option>
+                  <option>Chuquisaca</option>
+                  <option>Tarija</option>
+                  <option>Beni</option>
+                  <option>Pando</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+              @if (hasError('ciudadDestinatario')) {
+                <span class="text-red-500 text-sm">{{ getFieldError('ciudadDestinatario') }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Datos del Destinatario -->
+          <h2 class="text-lg font-bold text-white mb-6 mt-8 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            DATOS DEL DESTINATARIO
+          </h2>
+          
+          <div class="space-y-5">
+            <!-- Nombre completo -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Nombre completo</label>
+              <input type="text" 
+                     formControlName="nombreDestinatario"
+                     class="w-full bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all"
+                     placeholder="Ingresa el nombre del destinatario">
+                     @if (hasError('nombreDestinatario')) {
+                       <span class="text-red-500 text-sm">{{ getFieldError('nombreDestinatario') }}</span>
+                     }
+            </div>
+
+            <!-- Teléfono -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Teléfono</label>
+              <input type="tel" 
+                     formControlName="telefonoDestinatario"
+                     class="w-full bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all"
+                     placeholder="Número de contacto">
+                     @if (hasError('telefonoDestinatario')) {
+                       <span class="text-red-500 text-sm">{{ getFieldError('telefonoDestinatario') }}</span>
+                     }
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalles del Paquete -->
+        <div>
+          <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            DETALLES DEL PAQUETE
+          </h2>
+
+          <div class="space-y-5">
+            <!-- Tipo de paquete -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-3">Tipo de paquete</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" 
+                        [class]="form.get('tipoPaquete')?.value === 'documento' ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-slate-900/50 text-slate-300 border-slate-600/50 hover:border-amber-400/50'"
+                        (click)="form.get('tipoPaquete')?.setValue('documento')"
+                        class="border rounded-xl px-4 py-3 font-medium transition-all">
+                  Documento
+                </button>
+                <button type="button"
+                        [class]="form.get('tipoPaquete')?.value === 'pequeño' ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-slate-900/50 text-slate-300 border-slate-600/50 hover:border-amber-400/50'"
+                        (click)="form.get('tipoPaquete')?.setValue('pequeño')"
+                        class="border rounded-xl px-4 py-3 font-medium transition-all">
+                  Pequeño
+                </button>
+                <button type="button"
+                        [class]="form.get('tipoPaquete')?.value === 'mediano' ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-slate-900/50 text-slate-300 border-slate-600/50 hover:border-amber-400/50'"
+                        (click)="form.get('tipoPaquete')?.setValue('mediano')"
+                        class="border rounded-xl px-4 py-3 font-medium transition-all">
+                  Mediano
+                </button>
+                <button type="button"
+                        [class]="form.get('tipoPaquete')?.value === 'grande' ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-slate-900/50 text-slate-300 border-slate-600/50 hover:border-amber-400/50'"
+                        (click)="form.get('tipoPaquete')?.setValue('grande')"
+                        class="border rounded-xl px-4 py-3 font-medium transition-all">
+                  Grande
+                </button>
+              </div>
+            </div>
+
+            <!-- Peso aproximado -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Peso aproximado (kg)</label>
+              <input type="number" 
+                     formControlName="pesoPaquete"
+                     class="w-full bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all"
+                     placeholder="0.0">
+                     @if (hasError('pesoPaquete')) {
+                       <span class="text-red-500 text-sm">{{ getFieldError('pesoPaquete') }}</span>
+                     }
+            </div>
+
+            <!-- Descripción -->
+            <div>
+              <label class="block text-slate-400 text-sm font-medium mb-2">Descripción</label>
+              <textarea rows="3"
+                        formControlName="descripcionPaquete"
+                        class="w-full bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/20 transition-all resize-none"
+                        placeholder="Describe brevemente el contenido del paquete"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón Siguiente -->
+      <div class="flex justify-end mt-10">
+        <button type="submit" 
+                class="group flex items-center gap-3 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all hover:scale-105 active:scale-95">
+          Siguiente
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- PASO 2: Confirmar Envío -->
+  @if (paso === 2) {
+    <div class="max-w-5xl mx-auto bg-slate-800/50 backdrop-blur-sm rounded-3xl border border-slate-700/50 p-8 shadow-2xl">
+      <h2 class="text-xl font-bold text-white mb-8 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        CONFIRMAR ENVÍO
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Información del Envío -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Origen -->
+          <div>
+            <label class="block text-slate-400 text-sm font-medium mb-2">Origen</label>
+            <div class="bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white">
+              {{this.form.get('ciudadOrigen')?.value}}
+            </div>
+          </div>
+
+          <!-- Destino -->
+          <div>
+            <label class="block text-slate-400 text-sm font-medium mb-2">Destino</label>
+            <div class="bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-3 text-white">
+              {{ form.get('ciudadDestinatario')?.value }}
+            </div>
+          </div>
+
+          <!-- Detalles del Paquete -->
+          <div>
+            <label class="block text-slate-400 text-sm font-medium mb-2">Detalles del paquete</label>
+            <div class="bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-4 text-white">
+              <div class="flex flex-wrap gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-slate-400 text-sm">Tipo:</span>
+                  <span class="bg-amber-400/20 text-amber-400 px-3 py-1 rounded-lg text-sm font-medium">{{ form.get('tipoPaquete')?.value }}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-slate-400 text-sm">Peso:</span>
+                  <span class="text-white">{{ form.get('pesoPaquete')?.value }} kg</span>
+                </div>
+              </div>
+              <p class="text-slate-300 text-sm mt-3">{{ form.get('descripcionPaquete')?.value }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Costo Total -->
+        <div class="lg:col-span-1">
+          <div class="bg-gradient-to-br from-slate-700/80 to-slate-800/80 rounded-2xl border border-slate-600/50 p-6 h-full">
+            <h3 class="text-slate-400 text-sm font-medium mb-4">COSTO TOTAL ESTIMADO</h3>
+            <div class="bg-slate-900/50 rounded-xl p-6 border border-slate-600/30">
+              <div class="text-center">
+                <span class="text-4xl font-black text-amber-400">Bs.</span>
+                <span class="text-5xl font-black text-white">{{precioBase() + precioPaquete()}}</span>
+              </div>
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex justify-between text-slate-400">
+                  <span>Envío base</span>
+                  <span>Bs {{this.precioBase()}}</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>Por peso</span>
+                  <span>Bs {{this.precioPaquete()}}</span>
+                </div>
+              
+                <div class="border-t border-slate-600/50 pt-2 mt-2 flex justify-between text-white font-semibold">
+                  <span>Total</span>
+                  <span>Bs {{precioBase() + precioPaquete()}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-between mt-10">
+        <button (click)="paso = 1"
+                class="flex items-center gap-2 bg-slate-700/50 border border-slate-600/50 text-slate-300 font-medium px-6 py-3 rounded-xl hover:bg-slate-700 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Volver
+        </button>
+        <button type="button" (click)="onSave()" class="group flex items-center gap-3 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-bold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all hover:scale-105 active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Confirmar Envío
+        </button>
+      </div>
+    </div>
+  }
+</div>
