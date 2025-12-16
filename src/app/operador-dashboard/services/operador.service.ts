@@ -9,7 +9,7 @@ const baseURL = "http://localhost:8080/api";
 export class OperadorService {
     private http = inject(HttpClient);
     
-    getEnviosAsignados(){
+    getEnviosNoAsignados(){
         return this.http.get<Envio[]>(`${baseURL}/operador/mis-envios-no-asignados`)
     }
     
@@ -31,8 +31,44 @@ export class OperadorService {
             })
         );
     }
+    getEnviosRepartidoresAsignados(): Observable<Repartidor[]> {
+        return this.http.get<Repartidor[]>(`${baseURL}/operador/mis-envios-asignados`).pipe(
+            tap(resp => console.log('Resp repartidores (no entregados):', resp)),
+
+            map((repartidores: Repartidor[] | null) => (repartidores ?? []).map(repartidor => ({
+            ...repartidor,
+            enviosAsignados: (repartidor.enviosAsignados ?? []).filter(envio => {
+                const nombre = envio.estadoEnvio?.nombreEstado;
+                return (nombre ?? '').toLowerCase() !== 'envio entregado';
+            })
+            }))),
+
+            catchError(err => {
+            console.error('Error en NoEntregados:', err);
+            return of<Repartidor[]>([]);
+            })
+        );
+    }
+    getEnviosRepartidoresTransito(): Observable<Repartidor[]> {
+        return this.http.get<Repartidor[]>(`${baseURL}/operador/mis-envios-transito`).pipe(
+            tap(resp => console.log('Resp repartidores (no entregados):', resp)),
+
+            map((repartidores: Repartidor[] | null) => (repartidores ?? []).map(repartidor => ({
+            ...repartidor,
+            enviosAsignados: (repartidor.enviosAsignados ?? []).filter(envio => {
+                const nombre = envio.estadoEnvio?.nombreEstado;
+                return (nombre ?? '').toLowerCase() !== 'envio entregado';
+            })
+            }))),
+
+            catchError(err => {
+            console.error('Error en NoEntregados:', err);
+            return of<Repartidor[]>([]);
+            })
+        );
+    }
     getEnviosRepartidoresEntregados(): Observable<Repartidor[]> {
-        return this.http.get<Repartidor[]>(`${baseURL}/operador/envios-repartidores`).pipe(
+        return this.http.get<Repartidor[]>(`${baseURL}/operador/mis-envios-completados`).pipe(
             map((repartidores: Repartidor[] | null) => (repartidores ?? []).map(repartidor => ({
             ...repartidor,
             enviosAsignados: (repartidor.enviosAsignados ?? []).filter(envio => {
@@ -41,7 +77,7 @@ export class OperadorService {
             })
             })))
         );
-}
+    }
 
 
     getRepartidores():Observable<Repartidor[]>{

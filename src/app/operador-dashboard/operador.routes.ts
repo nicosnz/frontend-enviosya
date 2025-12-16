@@ -4,6 +4,7 @@ import { InformacionEnvio } from "./pages/informacion-envio/informacion-envio";
 import { EnviosNoAsignados } from "./pages/envios-no-asignados/envios-no-asignados";
 import { EnviosAsignados } from "./pages/envios-asignados/envios-asignados";
 import { EnviosEntregados } from "./pages/envios-entregados/envios-entregados";
+import { Repartidores } from "./pages/repartidores/repartidores";
 
 
 export const operadorRoutes:Routes = [
@@ -26,6 +27,10 @@ export const operadorRoutes:Routes = [
            {
             path:'envio/:idEnvio',
             component:InformacionEnvio
+           },
+           {
+            path:'repartidores',
+            component:Repartidores
            },
            {
             path:'**',

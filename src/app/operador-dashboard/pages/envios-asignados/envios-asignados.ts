@@ -13,7 +13,7 @@ export class EnviosAsignados {
   private operadorService = inject(OperadorService);
   
   enviosEnTransito = computed(() => {
-    const lista = this.enviosResource.value() ?? [];
+    const lista = this.enviosTransitoResource.value() ?? [];
 
     const listaEnvios = lista.filter(envio => envio.enviosAsignados);
 
@@ -27,7 +27,7 @@ export class EnviosAsignados {
 
 
   enviosPendientes = computed(() => {
-    const lista = this.enviosResource.value() ?? [];
+    const lista = this.enviosPendientesResource.value() ?? [];
 
     const listaEnvios = lista.filter(envio => envio.enviosAsignados);
 
@@ -49,6 +49,24 @@ export class EnviosAsignados {
     stream:({params})=>{
 
       return this.operadorService.getEnviosRepartidoresNoEntregados();
+      
+    }
+
+  })
+  enviosPendientesResource = rxResource({
+    params:()=>({}),
+    stream:({params})=>{
+
+      return this.operadorService.getEnviosRepartidoresAsignados();
+      
+    }
+
+  })
+  enviosTransitoResource = rxResource({
+    params:()=>({}),
+    stream:({params})=>{
+
+      return this.operadorService.getEnviosRepartidoresTransito();
       
     }
 

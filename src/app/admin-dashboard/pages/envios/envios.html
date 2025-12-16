@@ -1,0 +1,50 @@
+<div class="p-8">
+	<div class="flex items-center justify-between mb-6">
+		<div>
+			<h1 class="text-2xl font-bold text-white">Envíos</h1>
+			<p class="text-slate-400 mt-1">Listado completo de envíos y búsqueda por ID</p>
+		</div>
+		<div class="flex items-center gap-3">
+			<input id="searchEnvio" #searchEnvio type="search" placeholder="Buscar por ID" (input)="setSearch(searchEnvio.value)" class="bg-slate-800/40 text-slate-300 placeholder-slate-500 rounded-lg px-4 py-2 border border-slate-700/40 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+			<button id="btnBuscar" (click)="setSearch(searchEnvio.value)" class="bg-amber-400 text-slate-900 font-semibold px-4 py-2 rounded-lg hover:brightness-95">Buscar</button>
+		</div>
+	</div>
+
+	<div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 overflow-x-auto">
+		<table class="w-full">
+			<thead>
+				<tr class="border-b border-slate-700/50">
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4">ID</th>
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Cliente</th>
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Repartidor</th>
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Origen</th>
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4 min-w-[160px]">Destino</th>
+					<th class="text-left text-slate-400 text-sm font-medium px-6 py-4">Estado</th>
+					
+				</tr>
+			</thead>
+			<tbody>
+				@for (item of filteredEnvios(); track item.env.id) {
+					<tr class="border-b border-slate-700/30 hover:bg-slate-700/20 transition-colors">
+						<td class="px-6 py-4"><span class="text-amber-400 font-mono">{{ item.env.id }}</span></td>
+						<td class="px-6 py-4 text-slate-300">{{ item.env.clienteOrigen?.nombre ?? item.env.clienteDestino?.nombre ?? '-' }}</td>
+						<td class="px-6 py-4 text-slate-300">{{ item.repNombre }}</td>
+						<td class="px-6 py-4 text-slate-300">{{ item.env.origenEnvio ?? '-' }}</td>
+						<td class="px-6 py-4 text-slate-300 whitespace-normal">{{ item.env.ciudadDestino }}</td>
+						<td class="px-6 py-4">
+							@if (item.env.estadoEnvio?.nombreEstado?.toLowerCase().includes('asignado')) {
+								<span class="bg-amber-400/10 text-amber-400 px-3 py-1 rounded-lg text-sm font-medium">{{ item.env.estadoEnvio.nombreEstado }}</span>
+							} @else if (item.env.estadoEnvio?.nombreEstado?.toLowerCase().includes('entregado')) {
+								<span class="bg-emerald-400/10 text-emerald-400 px-3 py-1 rounded-lg text-sm font-medium">{{ item.env.estadoEnvio.nombreEstado }}</span>
+							} @else if (item.env.estadoEnvio?.nombreEstado?.toLowerCase().includes('pendiente')) {
+								<span class="bg-red-400/10 text-red-400 px-3 py-1 rounded-lg text-sm font-medium">{{ item.env.estadoEnvio.nombreEstado }}</span>
+							} @else {
+								<span class="bg-blue-400/10 text-blue-400 px-3 py-1 rounded-lg text-sm font-medium">{{ item.env.estadoEnvio?.nombreEstado ?? '-' }}</span>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

@@ -103,7 +103,7 @@ export class RegistroEnvioPage {
         this.hasCreated.set(true);
         setTimeout(() => {
           this.hasCreated.set(false);
-          this.router.navigateByUrl("/");
+          this.router.navigateByUrl("/cliente");
         },1000);
 
         return;

@@ -31,7 +31,7 @@ export class LoginPage {
           setTimeout(() => {
             this.hasCreated.set(false);
             if(isValid.rol === "Cliente"){
-              this.router.navigateByUrl("/");
+              this.router.navigateByUrl("/cliente");
 
             }
             else if(isValid.rol === "Operador"){
@@ -40,6 +40,10 @@ export class LoginPage {
             }
             else if(isValid.rol === "Repartidor"){
               this.router.navigateByUrl("/repartidor");
+
+            }
+            else if(isValid.rol === "Admin"){
+              this.router.navigateByUrl("/admin");
 
             }
           },1000);

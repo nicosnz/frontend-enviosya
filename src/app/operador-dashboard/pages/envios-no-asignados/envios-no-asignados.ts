@@ -20,7 +20,7 @@ export class EnviosNoAsignados {
   enviosResource = rxResource({
   params: () => ({}),
   stream: ({ params }) => {
-      return this.operadorService.getEnviosAsignados().pipe(
+      return this.operadorService.getEnviosNoAsignados().pipe(
         map((envios: Envio[] | null) => (envios ?? []).filter(envio =>
           envio.estadoEnvio?.nombreEstado === "Envio Creado"
         ))
@@ -31,13 +31,13 @@ export class EnviosNoAsignados {
   
   
   repartidoresResource = rxResource({
-  params: () => ({}),
-  stream: ({ params }) => {
-    return this.operadorService.getRepartidores().pipe(
-      map((repartidores: Repartidor[]) => repartidores.filter(r => r.estaDisponible === true)),
-    );
-  }
-});
+    params: () => ({}),
+      stream: ({ params }) => {
+        return this.operadorService.getRepartidores().pipe(
+          map((repartidores: Repartidor[]) => repartidores.filter(r => r.estaDisponible === true)),
+        );
+      }
+  });
 
 
   asignarRepartidor(){

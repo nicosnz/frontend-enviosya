@@ -16,12 +16,16 @@ export const routes: Routes = [
         loadChildren:() => import('./repartidor-dashboard/repartidor.routes')
     },
     {
+        path:'admin',
+        loadChildren:() => import('./admin-dashboard/admin.routes')
+    },
+    {
         path:'auth',
         component:LoginPage
     },
     {
         path:'**',
-        redirectTo:'cliente'
+        redirectTo:'auth'
     }
 
 
